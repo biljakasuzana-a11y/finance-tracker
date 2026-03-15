@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lične finansije</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>Lične finansije</h1>
+      <p>Praćenje prihoda i troškova po danu, mjesecu i godini</p>
+    </header>
+
+    <section class="entry-form card">
+      <h2>Novi unos</h2>
+      <form id="transaction-form">
+        <div class="form-row">
+          <label for="date">Datum</label>
+          <input type="date" id="date" required />
+        </div>
+        <div class="form-row">
+          <label for="type">Tip</label>
+          <select id="type" required>
+            <option value="income">Prihod</option>
+            <option value="expense">Trošak</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="category">Kategorija</label>
+          <input type="text" id="category" placeholder="npr. Hrana, Plata, Stanarina" />
+        </div>
+        <div class="form-row">
+          <label for="amount">Iznos</label>
+          <input type="number" id="amount" step="0.01" min="0" required />
+        </div>
+        <div class="form-row">
+          <label for="note">Napomena</label>
+          <input type="text" id="note" placeholder="opcionalno" />
+        </div>
+        <button type="submit" class="primary-btn">Dodaj</button>
+      </form>
+    </section>
+
+    <section class="summary card">
+      <h2>Sažetak</h2>
+      <div class="summary-controls">
+        <select id="view-mode">
+          <option value="day">Dnevni pregled</option>
+          <option value="month">Mjesečni pregled</option>
+          <option value="year">Godišnji pregled</option>
+        </select>
+        <input type="month" id="month-selector" />
+        <input type="number" id="year-selector" min="2000" max="2100" />
+      </div>
+      <div class="summary-values">
+        <div>
+          <span>Prihodi:</span>
+          <strong id="income-total">0.00</strong>
+        </div>
+        <div>
+          <span>Troškovi:</span>
+          <strong id="expense-total">0.00</strong>
+        </div>
+        <div>
+          <span>Rashod (saldo):</span>
+          <strong id="balance-total">0.00</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="transactions card">
+      <h2>Transakcije</h2>
+      <div class="transactions-controls">
+        <input type="text" id="search" placeholder="Pretraga po kategoriji ili napomeni" />
+        <button id="clear-all" class="danger-btn">Obriši sve</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Datum</th>
+            <th>Tip</th>
+            <th>Kategorija</th>
+            <th>Iznos</th>
+            <th>Napomena</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="transaction-table-body">
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
